@@ -1,0 +1,530 @@
+﻿{
+    "id":  "92b44f0d-54ce-4f65-8859-3f2aa5f15fb0",
+    "prevId":  "1a2df6ef-18c0-4aca-bb0f-4f3d5e4f5801",
+    "version":  "7",
+    "dialect":  "postgresql",
+    "tables":  {
+                   "public.events":  {
+                                         "name":  "events",
+                                         "schema":  "",
+                                         "columns":  {
+                                                         "id":  {
+                                                                    "name":  "id",
+                                                                    "type":  "uuid",
+                                                                    "primaryKey":  true,
+                                                                    "notNull":  true,
+                                                                    "default":  "gen_random_uuid()"
+                                                                },
+                                                         "title":  {
+                                                                       "name":  "title",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true
+                                                                   },
+                                                         "trail":  {
+                                                                       "name":  "trail",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true
+                                                                   },
+                                                         "guide":  {
+                                                                       "name":  "guide",
+                                                                       "type":  "text",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true
+                                                                   },
+                                                         "event_date":  {
+                                                                            "name":  "event_date",
+                                                                            "type":  "timestamp with time zone",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true
+                                                                        },
+                                                         "start_time":  {
+                                                                            "name":  "start_time",
+                                                                            "type":  "text",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true
+                                                                        },
+                                                         "end_time":  {
+                                                                          "name":  "end_time",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true
+                                                                      },
+                                                         "indian_price":  {
+                                                                              "name":  "indian_price",
+                                                                              "type":  "integer",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  true
+                                                                          },
+                                                         "foreign_price":  {
+                                                                               "name":  "foreign_price",
+                                                                               "type":  "integer",
+                                                                               "primaryKey":  false,
+                                                                               "notNull":  true
+                                                                           },
+                                                         "description":  {
+                                                                             "name":  "description",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  false
+                                                                         },
+                                                         "is_published":  {
+                                                                              "name":  "is_published",
+                                                                              "type":  "boolean",
+                                                                              "primaryKey":  false,
+                                                                              "notNull":  true,
+                                                                              "default":  true
+                                                                          },
+                                                         "created_at":  {
+                                                                            "name":  "created_at",
+                                                                            "type":  "timestamp with time zone",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "default":  "now()"
+                                                                        },
+                                                         "updated_at":  {
+                                                                            "name":  "updated_at",
+                                                                            "type":  "timestamp with time zone",
+                                                                            "primaryKey":  false,
+                                                                            "notNull":  true,
+                                                                            "default":  "now()"
+                                                                        }
+                                                     },
+                                         "indexes":  {
+
+                                                     },
+                                         "foreignKeys":  {
+
+                                                         },
+                                         "compositePrimaryKeys":  {
+
+                                                                  },
+                                         "uniqueConstraints":  {
+
+                                                               },
+                                         "policies":  {
+
+                                                      },
+                                         "checkConstraints":  {
+
+                                                              },
+                                         "isRLSEnabled":  false
+                                     },
+                   "public.tracked_links":  {
+                                                "name":  "tracked_links",
+                                                "schema":  "",
+                                                "columns":  {
+                                                                "id":  {
+                                                                           "name":  "id",
+                                                                           "type":  "uuid",
+                                                                           "primaryKey":  true,
+                                                                           "notNull":  true,
+                                                                           "default":  "gen_random_uuid()"
+                                                                       },
+                                                                "slug":  {
+                                                                             "name":  "slug",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         },
+                                                                "name":  {
+                                                                             "name":  "name",
+                                                                             "type":  "text",
+                                                                             "primaryKey":  false,
+                                                                             "notNull":  true
+                                                                         },
+                                                                "destination":  {
+                                                                                    "name":  "destination",
+                                                                                    "type":  "text",
+                                                                                    "primaryKey":  false,
+                                                                                    "notNull":  true
+                                                                                },
+                                                                "source":  {
+                                                                               "name":  "source",
+                                                                               "type":  "text",
+                                                                               "primaryKey":  false,
+                                                                               "notNull":  true
+                                                                           },
+                                                                "created_at":  {
+                                                                                   "name":  "created_at",
+                                                                                   "type":  "timestamp with time zone",
+                                                                                   "primaryKey":  false,
+                                                                                   "notNull":  true,
+                                                                                   "default":  "now()"
+                                                                               }
+                                                            },
+                                                "indexes":  {
+                                                                "tracked_links_slug_unique":  {
+                                                                                                  "name":  "tracked_links_slug_unique",
+                                                                                                  "columns":  [
+                                                                                                                  {
+                                                                                                                      "expression":  "slug",
+                                                                                                                      "isExpression":  false,
+                                                                                                                      "asc":  true,
+                                                                                                                      "nulls":  "last"
+                                                                                                                  }
+                                                                                                              ],
+                                                                                                  "isUnique":  true,
+                                                                                                  "concurrently":  false,
+                                                                                                  "method":  "btree",
+                                                                                                  "with":  {
+
+                                                                                                           }
+                                                                                              }
+                                                            },
+                                                "foreignKeys":  {
+
+                                                                },
+                                                "compositePrimaryKeys":  {
+
+                                                                         },
+                                                "uniqueConstraints":  {
+
+                                                                      },
+                                                "policies":  {
+
+                                                             },
+                                                "checkConstraints":  {
+
+                                                                     },
+                                                "isRLSEnabled":  false
+                                            },
+                   "public.analytics_events":  {
+                                                   "name":  "analytics_events",
+                                                   "schema":  "",
+                                                   "columns":  {
+                                                                   "id":  {
+                                                                              "name":  "id",
+                                                                              "type":  "uuid",
+                                                                              "primaryKey":  true,
+                                                                              "notNull":  true,
+                                                                              "default":  "gen_random_uuid()"
+                                                                          },
+                                                                   "tracked_link_id":  {
+                                                                                           "name":  "tracked_link_id",
+                                                                                           "type":  "uuid",
+                                                                                           "primaryKey":  false,
+                                                                                           "notNull":  false
+                                                                                       },
+                                                                   "event_type":  {
+                                                                                      "name":  "event_type",
+                                                                                      "type":  "text",
+                                                                                      "primaryKey":  false,
+                                                                                      "notNull":  true
+                                                                                  },
+                                                                   "source":  {
+                                                                                  "name":  "source",
+                                                                                  "type":  "text",
+                                                                                  "primaryKey":  false,
+                                                                                  "notNull":  true,
+                                                                                  "default":  "\u0027Unknown / unclassified\u0027"
+                                                                              },
+                                                                   "region":  {
+                                                                                  "name":  "region",
+                                                                                  "type":  "text",
+                                                                                  "primaryKey":  false,
+                                                                                  "notNull":  true,
+                                                                                  "default":  "\u0027Unknown\u0027"
+                                                                              },
+                                                                   "country":  {
+                                                                                   "name":  "country",
+                                                                                   "type":  "text",
+                                                                                   "primaryKey":  false,
+                                                                                   "notNull":  true,
+                                                                                   "default":  "\u0027Unknown\u0027"
+                                                                               },
+                                                                   "device":  {
+                                                                                  "name":  "device",
+                                                                                  "type":  "text",
+                                                                                  "primaryKey":  false,
+                                                                                  "notNull":  true,
+                                                                                  "default":  "\u0027Unknown\u0027"
+                                                                              },
+                                                                   "path":  {
+                                                                                "name":  "path",
+                                                                                "type":  "text",
+                                                                                "primaryKey":  false,
+                                                                                "notNull":  true
+                                                                            },
+                                                                   "created_at":  {
+                                                                                      "name":  "created_at",
+                                                                                      "type":  "timestamp with time zone",
+                                                                                      "primaryKey":  false,
+                                                                                      "notNull":  true,
+                                                                                      "default":  "now()"
+                                                                                  },
+                                                                   "referrer_domain":  {
+                                                                                           "primaryKey":  false,
+                                                                                           "name":  "referrer_domain",
+                                                                                           "notNull":  false,
+                                                                                           "type":  "text"
+                                                                                       },
+                                                                   "utm_source":  {
+                                                                                      "primaryKey":  false,
+                                                                                      "name":  "utm_source",
+                                                                                      "notNull":  false,
+                                                                                      "type":  "text"
+                                                                                  },
+                                                                   "utm_medium":  {
+                                                                                      "primaryKey":  false,
+                                                                                      "name":  "utm_medium",
+                                                                                      "notNull":  false,
+                                                                                      "type":  "text"
+                                                                                  },
+                                                                   "utm_campaign":  {
+                                                                                        "primaryKey":  false,
+                                                                                        "name":  "utm_campaign",
+                                                                                        "notNull":  false,
+                                                                                        "type":  "text"
+                                                                                    },
+                                                                   "search_query":  {
+                                                                                        "primaryKey":  false,
+                                                                                        "name":  "search_query",
+                                                                                        "notNull":  false,
+                                                                                        "type":  "text"
+                                                                                    },
+                                                                   "visitor_hash":  {
+                                                                                        "primaryKey":  false,
+                                                                                        "name":  "visitor_hash",
+                                                                                        "notNull":  false,
+                                                                                        "type":  "text"
+                                                                                    },
+                                                                   "session_hash":  {
+                                                                                        "primaryKey":  false,
+                                                                                        "name":  "session_hash",
+                                                                                        "notNull":  false,
+                                                                                        "type":  "text"
+                                                                                    },
+                                                                   "in_app_browser":  {
+                                                                                          "primaryKey":  false,
+                                                                                          "name":  "in_app_browser",
+                                                                                          "notNull":  false,
+                                                                                          "type":  "text"
+                                                                                      },
+                                                                   "operating_system":  {
+                                                                                            "primaryKey":  false,
+                                                                                            "name":  "operating_system",
+                                                                                            "notNull":  false,
+                                                                                            "type":  "text"
+                                                                                        },
+                                                                   "browser":  {
+                                                                                   "primaryKey":  false,
+                                                                                   "name":  "browser",
+                                                                                   "notNull":  false,
+                                                                                   "type":  "text"
+                                                                               },
+                                                                   "browser_version":  {
+                                                                                           "primaryKey":  false,
+                                                                                           "name":  "browser_version",
+                                                                                           "notNull":  false,
+                                                                                           "type":  "text"
+                                                                                       },
+                                                                   "screen_width":  {
+                                                                                        "primaryKey":  false,
+                                                                                        "name":  "screen_width",
+                                                                                        "notNull":  false,
+                                                                                        "type":  "integer"
+                                                                                    },
+                                                                   "screen_height":  {
+                                                                                         "primaryKey":  false,
+                                                                                         "name":  "screen_height",
+                                                                                         "notNull":  false,
+                                                                                         "type":  "integer"
+                                                                                     },
+                                                                   "city":  {
+                                                                                "default":  "\u0027Unknown\u0027",
+                                                                                "primaryKey":  false,
+                                                                                "name":  "city",
+                                                                                "notNull":  true,
+                                                                                "type":  "text"
+                                                                            }
+                                                               },
+                                                   "indexes":  {
+                                                                   "analytics_events_created_at_idx":  {
+                                                                                                           "name":  "analytics_events_created_at_idx",
+                                                                                                           "columns":  [
+                                                                                                                           {
+                                                                                                                               "expression":  "created_at",
+                                                                                                                               "isExpression":  false,
+                                                                                                                               "asc":  true,
+                                                                                                                               "nulls":  "last"
+                                                                                                                           }
+                                                                                                                       ],
+                                                                                                           "isUnique":  false,
+                                                                                                           "concurrently":  false,
+                                                                                                           "method":  "btree",
+                                                                                                           "with":  {
+
+                                                                                                                    }
+                                                                                                       },
+                                                                   "analytics_events_tracked_link_id_idx":  {
+                                                                                                                "name":  "analytics_events_tracked_link_id_idx",
+                                                                                                                "columns":  [
+                                                                                                                                {
+                                                                                                                                    "expression":  "tracked_link_id",
+                                                                                                                                    "isExpression":  false,
+                                                                                                                                    "asc":  true,
+                                                                                                                                    "nulls":  "last"
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                "isUnique":  false,
+                                                                                                                "concurrently":  false,
+                                                                                                                "method":  "btree",
+                                                                                                                "with":  {
+
+                                                                                                                         }
+                                                                                                            },
+                                                                   "analytics_events_visitor_created_idx":  {
+                                                                                                                "with":  {
+
+                                                                                                                         },
+                                                                                                                "name":  "analytics_events_visitor_created_idx",
+                                                                                                                "columns":  [
+                                                                                                                                {
+                                                                                                                                    "nulls":  "last",
+                                                                                                                                    "asc":  true,
+                                                                                                                                    "isExpression":  false,
+                                                                                                                                    "expression":  "visitor_hash"
+                                                                                                                                },
+                                                                                                                                {
+                                                                                                                                    "nulls":  "last",
+                                                                                                                                    "asc":  true,
+                                                                                                                                    "isExpression":  false,
+                                                                                                                                    "expression":  "created_at"
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                "isUnique":  false,
+                                                                                                                "concurrently":  false,
+                                                                                                                "method":  "btree"
+                                                                                                            },
+                                                                   "analytics_events_session_created_idx":  {
+                                                                                                                "with":  {
+
+                                                                                                                         },
+                                                                                                                "name":  "analytics_events_session_created_idx",
+                                                                                                                "columns":  [
+                                                                                                                                {
+                                                                                                                                    "nulls":  "last",
+                                                                                                                                    "asc":  true,
+                                                                                                                                    "isExpression":  false,
+                                                                                                                                    "expression":  "session_hash"
+                                                                                                                                },
+                                                                                                                                {
+                                                                                                                                    "nulls":  "last",
+                                                                                                                                    "asc":  true,
+                                                                                                                                    "isExpression":  false,
+                                                                                                                                    "expression":  "created_at"
+                                                                                                                                }
+                                                                                                                            ],
+                                                                                                                "isUnique":  false,
+                                                                                                                "concurrently":  false,
+                                                                                                                "method":  "btree"
+                                                                                                            },
+                                                                   "analytics_events_source_created_idx":  {
+                                                                                                               "with":  {
+
+                                                                                                                        },
+                                                                                                               "name":  "analytics_events_source_created_idx",
+                                                                                                               "columns":  [
+                                                                                                                               {
+                                                                                                                                   "nulls":  "last",
+                                                                                                                                   "asc":  true,
+                                                                                                                                   "isExpression":  false,
+                                                                                                                                   "expression":  "source"
+                                                                                                                               },
+                                                                                                                               {
+                                                                                                                                   "nulls":  "last",
+                                                                                                                                   "asc":  true,
+                                                                                                                                   "isExpression":  false,
+                                                                                                                                   "expression":  "created_at"
+                                                                                                                               }
+                                                                                                                           ],
+                                                                                                               "isUnique":  false,
+                                                                                                               "concurrently":  false,
+                                                                                                               "method":  "btree"
+                                                                                                           },
+                                                                   "analytics_events_type_created_idx":  {
+                                                                                                             "with":  {
+
+                                                                                                                      },
+                                                                                                             "name":  "analytics_events_type_created_idx",
+                                                                                                             "columns":  [
+                                                                                                                             {
+                                                                                                                                 "nulls":  "last",
+                                                                                                                                 "asc":  true,
+                                                                                                                                 "isExpression":  false,
+                                                                                                                                 "expression":  "event_type"
+                                                                                                                             },
+                                                                                                                             {
+                                                                                                                                 "nulls":  "last",
+                                                                                                                                 "asc":  true,
+                                                                                                                                 "isExpression":  false,
+                                                                                                                                 "expression":  "created_at"
+                                                                                                                             }
+                                                                                                                         ],
+                                                                                                             "isUnique":  false,
+                                                                                                             "concurrently":  false,
+                                                                                                             "method":  "btree"
+                                                                                                         }
+                                                               },
+                                                   "foreignKeys":  {
+                                                                       "analytics_events_tracked_link_id_tracked_links_id_fk":  {
+                                                                                                                                    "name":  "analytics_events_tracked_link_id_tracked_links_id_fk",
+                                                                                                                                    "tableFrom":  "analytics_events",
+                                                                                                                                    "tableTo":  "tracked_links",
+                                                                                                                                    "columnsFrom":  [
+                                                                                                                                                        "tracked_link_id"
+                                                                                                                                                    ],
+                                                                                                                                    "columnsTo":  [
+                                                                                                                                                      "id"
+                                                                                                                                                  ],
+                                                                                                                                    "onDelete":  "set null",
+                                                                                                                                    "onUpdate":  "no action"
+                                                                                                                                }
+                                                                   },
+                                                   "compositePrimaryKeys":  {
+
+                                                                            },
+                                                   "uniqueConstraints":  {
+
+                                                                         },
+                                                   "policies":  {
+
+                                                                },
+                                                   "checkConstraints":  {
+
+                                                                        },
+                                                   "isRLSEnabled":  false
+                                               }
+               },
+    "enums":  {
+
+              },
+    "schemas":  {
+
+                },
+    "sequences":  {
+
+                  },
+    "roles":  {
+
+              },
+    "policies":  {
+
+                 },
+    "views":  {
+
+              },
+    "_meta":  {
+                  "columns":  {
+
+                              },
+                  "schemas":  {
+
+                              },
+                  "tables":  {
+
+                             }
+              }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794229570841,
+      "tag": "0000_romantic_jack_power",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796121600000,
+      "tag": "0001_tracking_analytics",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796220000000,
+      "tag": "0002_analytics_v2",
+      "breakpoints": true
+    }
+  ]
+}
